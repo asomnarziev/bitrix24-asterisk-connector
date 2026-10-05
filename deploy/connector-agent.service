@@ -1,0 +1,12 @@
+[Unit]
+Description=Bitrix24 Asterisk connector agent
+After=network-online.target asterisk.service
+
+[Service]
+EnvironmentFile=/etc/connector-agent.env
+ExecStart=/opt/connector-agent/bin/connector-agent
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
